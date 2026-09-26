@@ -42,7 +42,12 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     conversation_history[chat_id].append({"role": "user", "content": f"{user_name}: {text}"})
     conversation_history[chat_id] = conversation_history[chat_id][-50:]
     is_private = message.chat.type == "private"
-    is_mentioned = (f"@{context.bot.username}" in text or "стасик" in text.lower() or "ботик" in text.lower())
+    is_mentioned = (
+    f"@{context.bot.username}" in text or
+    "стасик" in text.lower() or
+    "стасік" in text.lower() or
+    "ботик" in text.lower()
+    )
     is_reply_to_bot = (message.reply_to_message and message.reply_to_message.from_user.id == context.bot.id)
     if not is_private and not is_mentioned and not is_reply_to_bot:
         return
